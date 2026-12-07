@@ -1,20 +1,39 @@
+import 'react-native-gesture-handler';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { NavigationContainer } from '@react-navigation/native';
+import { createDrawerNavigator } from '@react-navigation/drawer';
+
+import MainScreen from './src/screens/MainScreen';
+import AboutScreen from './src/screens/AboutScreen';
+
+const Drawer = createDrawerNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <NavigationContainer>
+        <Drawer.Navigator
+          initialRouteName="Main"
+          screenOptions={{
+            headerStyle: { backgroundColor: '#1565C0' },
+            headerTintColor: '#FFFFFF',
+            drawerActiveTintColor: '#1565C0',
+          }}
+        >
+          <Drawer.Screen
+            name="Main"
+            component={MainScreen}
+            options={{ title: 'Pay Calculator', drawerLabel: 'Pay Calculator' }}
+          />
+          <Drawer.Screen
+            name="About"
+            component={AboutScreen}
+            options={{ title: 'About', drawerLabel: 'About' }}
+          />
+        </Drawer.Navigator>
+      </NavigationContainer>
+      <StatusBar style="light" />
+    </GestureHandlerRootView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

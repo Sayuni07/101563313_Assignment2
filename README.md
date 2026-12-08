@@ -1,6 +1,5 @@
 # COMP3074 Assignment 2 – React Native Pay Calculator
 
-React Native (Expo) version of the Assignment 1 pay calculator.
 
 ## Features
 - **Main screen**: enter hours worked, hourly rate and tax rate (%), then tap *Calculate* to see pay, overtime pay, total pay and tax.
@@ -23,7 +22,3 @@ src/utils/payCalculator.js    Validation and calculation logic
 src/constants.js              Student name and ID
 ```
 
-## Run on the Android Emulator
-1. Start an emulator from Android Studio (Device Manager).
-2. `npm install`
-3. `npx expo start --android` (or `npx expo start`, then press `a`).
